@@ -40,11 +40,6 @@ import unicodedata
 import time
 
 #Rutas
-
-#Ruta de la carpeta donde se almacenan los datos de insumos (ejemplo generico; en la herramienta las rutas se reciben como parametros)
-#Folder where the input data are stored (generic example; the tool receives the paths as parameters)
-ruta_insumos = r'C:\RUTA_CARPETA_DATOS\INSUMOS\\'
-
 ruta_gdb_insumos = arcpy.GetParameterAsText(0) #######parámetro
 
 capa_precipitacion = f'{ruta_gdb_insumos}\\PRECIPITACION\\Precipitacion'
@@ -57,14 +52,11 @@ name_mpio = name_mpio.strip()
 name_mpio = name_mpio.replace(' ', '_')
 
 tipo_carto = arcpy.GetParameterAsText(3) #######parametro a pedir
-capa_grilla = f'{ruta_gdb_insumos}\\Carto2020\\Carto{tipo_carto}'
 
+capa_grilla = f'{ruta_gdb_insumos}\\Carto2020\\Carto{tipo_carto}'
 capa_clima = f'{ruta_gdb_insumos}\\CLIMA\\CLIMA_NACIONAL_25K_V6'
 
 capa_dem = arcpy.GetParameterAsText(4)
-
-
-
 ruta_save = arcpy.GetParameterAsText(5) #######parametro a pedir
 name_gdb_nueva = f'{name_mpio.upper()}.gdb'
 
@@ -74,13 +66,11 @@ ruta_feature_dataset = f"{ruta_save}\\{name_gdb_nueva}\\{nombre_feature_dataset}
 
 #Primero se crea la GDB donde se pondrán insumos
 arcpy.CreateFileGDB_management(ruta_save, name_gdb_nueva)
-#Crea Feature dataset
-# nombre_sistema_coordenadas = 4686
-# sr = arcpy.SpatialReference(nombre_sistema_coordenadas)
-# sr = arcpy.SpatialReference("MAGNA-SIRGAS Origen Nacional")
+
 #Toma el sistema de referencia de la capa clima
 sr = arcpy.Describe(capa_clima).spatialReference
 
+#Crea Feature dataset
 arcpy.CreateFeatureDataset_management(out_dataset_path=f"{ruta_save}\\{name_gdb_nueva}",
                                     out_name=nombre_feature_dataset,
                                     spatial_reference=sr)
@@ -105,14 +95,12 @@ ruta_out_grilla = f'{ruta_feature_dataset}\\Grilla_{name_mpio}'
 if not arcpy.Exists(ruta_out_grilla):  
     Grilla = arcpy.analysis.Clip(in_features=capa_grilla, clip_features=Limite_Junio_2024, out_feature_class=ruta_out_grilla)
 
-
 # Clip a la capa de precipitación con polígono municipio
 print('Genera precipitacion')
 arcpy.AddMessage(u"\n\nGenera precipitacion\n")
 ruta_out_precipitacion = f'{ruta_feature_dataset}\\Precipitacion_{name_mpio}'
 if not arcpy.Exists(ruta_out_precipitacion):
     Precipitacion = arcpy.analysis.Clip(in_features=capa_precipitacion, clip_features=Limite_Junio_2024, out_feature_class=ruta_out_precipitacion)
-
 
 # Clip a la capa de clima con polígono municipio
 print('Genera clima')
