@@ -1,10 +1,11 @@
 # AHT Agrology – Municipal Input Preparation
 **Automatic preparation of the spatial inputs of a municipality from national data (ArcGIS Pro / Python)**
+
 **Preparación automática de los insumos espaciales de un municipio a partir de información nacional (ArcGIS Pro / Python)**
 
 ---
 
-## 🇬🇧 English
+## English
 
 ### Overview
 The Homogeneous Land Areas (AHT) process is carried out municipality by municipality, but the base data (climate, precipitation, map-sheet grid, DEM, municipal boundaries) are national datasets. Before starting, each municipality's inputs have to be cut out of those national layers, which is repetitive and easy to do inconsistently.
@@ -58,7 +59,7 @@ The national datasets and the generated geodatabases are **not included**: they 
 
 ---
 
-## 🇪🇸 Español
+## Español
 
 ### Descripción general
 El proceso de Áreas Homogéneas de Tierras (AHT) se hace municipio por municipio, pero los datos base (clima, precipitación, grilla de planchas, DEM y límites municipales) son nacionales. Antes de empezar hay que recortar los insumos de cada municipio de esas capas nacionales, una tarea repetitiva y fácil de hacer de forma inconsistente.
