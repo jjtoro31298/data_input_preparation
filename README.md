@@ -54,7 +54,6 @@ A geodatabase `<MUNICIPALITY>.gdb` containing:
 The national datasets and the generated geodatabases are **not included**: they are restricted-use and/or very large. The expected inputs are described above.
 
 ### Notes
-- Developed for the Agrology Subdirectorate workflow.
 - Author: **Juan José Toro Yepes** · juantoro31296@gmail.com
 
 ---
@@ -108,5 +107,4 @@ Una geodatabase `<MUNICIPIO>.gdb` que contiene:
 Los datos nacionales y las geodatabases generadas **no se incluyen**: son de uso restringido y/o muy pesados. Las entradas esperadas están descritas arriba.
 
 ### Notas
-- Desarrollada para el flujo de trabajo de la Subdirección de Agrología.
 - Autor: **Juan José Toro Yepes** · juantoro31296@gmail.com
